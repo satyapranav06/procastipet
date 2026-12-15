@@ -1,0 +1,2 @@
+const {contextBridge,ipcRenderer}=require('electron');
+contextBridge.exposeInMainWorld('petApi',{getState:()=>ipcRenderer.invoke('get-state'),update:p=>ipcRenderer.send('update-state',p),move:p=>ipcRenderer.send('move-pet',p),dragStart:()=>ipcRenderer.send('drag-start'),dragEnd:()=>ipcRenderer.send('drag-end'),visible:v=>ipcRenderer.send('set-visible',v),interactive:v=>ipcRenderer.send('pet-interactive',v),openSettings:()=>ipcRenderer.send('open-settings'),onState:fn=>ipcRenderer.on('state',(_e,s)=>fn(s))});

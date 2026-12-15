@@ -1,0 +1,9 @@
+desktop-pet/node_modules/
+node_modules/
+/package-lock.json
+desktop-pet/dist/
+desktop-pet/out/
+desktop-pet/electron.zip
+*.log
+.DS_Store
+Thumbs.db
